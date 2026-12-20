@@ -1,0 +1,17 @@
+version: '3'
+
+vars:
+  NAMESPACE: airflow
+
+tasks:
+  default:
+    desc: List all available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  status:
+    desc: Show the Helm release and all pods in the Airflow namespace
+    cmds:
+      - helm list -n {{.NAMESPACE}}
+      - kubectl get pods -n {{.NAMESPACE}}
