@@ -1,0 +1,18 @@
+executor: KubernetesExecutor
+
+config:
+  core:
+    load_examples: "True"
+  logging:
+    remote_logging: "True"
+    remote_base_log_folder: "s3://airflow-logs/logs"
+    remote_log_conn_id: "s3_logs"
+
+env:
+  - name: AIRFLOW__CORE__LOAD_EXAMPLES
+    value: "True"
+
+secret:
+  - envName: AIRFLOW_CONN_S3_LOGS
+    secretName: airflow-s3-logs-conn
+    secretKey: AIRFLOW_CONN_S3_LOGS

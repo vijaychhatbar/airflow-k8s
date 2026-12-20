@@ -1,0 +1,10 @@
+*.env
+.env*
+*.key
+*.pem
+secrets/
+kubeconfig*
+
+# leftovers
+__pycache__/
+*.pyc
