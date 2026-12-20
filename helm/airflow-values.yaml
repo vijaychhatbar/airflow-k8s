@@ -1,3 +1,7 @@
+# Pinned versions. Change only on purpose, see upgrade procedure.
+airflowVersion: "3.2.2"
+defaultAirflowTag: "3.2.2"
+
 executor: KubernetesExecutor
 
 config:

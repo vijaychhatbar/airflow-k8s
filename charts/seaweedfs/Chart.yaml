@@ -1,0 +1,6 @@
+apiVersion: v2
+name: seaweedfs
+description: Single pod SeaweedFS - weed mini. Providing an S3 endpoint for Airflow task logs
+type: application
+version: 0.1.0
+appVersion: "4.58"

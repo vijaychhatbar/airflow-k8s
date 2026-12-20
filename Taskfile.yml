@@ -2,6 +2,8 @@ version: '3'
 
 vars:
   NAMESPACE: airflow
+  # Pinned Helm chart version. Change only on purpose, see upgrade procedure.
+  AIRFLOW_CHART_VERSION: 1.22.0
 
 tasks:
   default:
@@ -10,8 +12,57 @@ tasks:
       - task --list
     silent: true
 
+  env:init:
+    desc: Create .env with random secrets (never overwrites an existing one)
+    cmds:
+      - ./scripts/init-env.sh
+
+  namespace:
+    desc: Create the Airflow namespace if it does not exist
+    cmds:
+      - kubectl create namespace {{.NAMESPACE}} --dry-run=client -o yaml | kubectl apply -f -
+
+  secrets:
+    desc: Create or update the Kubernetes Secrets from .env
+    deps: [env:init, namespace]
+    cmds:
+      - ./scripts/create-secrets.sh {{.NAMESPACE}}
+
+  seaweedfs:
+    desc: Install or upgrade SeaweedFS
+    cmds:
+      - helm upgrade --install seaweedfs charts/seaweedfs --namespace {{.NAMESPACE}} --wait --timeout 5m
+
+  airflow:
+    desc: Install or upgrade Airflow with the pinned chart version
+    cmds:
+      - helm repo add apache-airflow https://airflow.apache.org --force-update
+      - helm repo update apache-airflow
+      - >-
+        helm upgrade --install airflow apache-airflow/airflow
+        --version {{.AIRFLOW_CHART_VERSION}}
+        --namespace {{.NAMESPACE}}
+        -f helm/airflow-values.yaml
+        --timeout 15m
+
+  up:
+    desc: Build everything, or bring it up to date
+    cmds:
+      - task: secrets
+      - task: seaweedfs
+      - task: airflow
+      - task: status
+
+  down:
+    desc: Delete Airflow, SeaweedFS and the namespace
+    prompt: This deletes the namespace '{{.NAMESPACE}}' and all data in it. Continue?
+    cmds:
+      - helm uninstall airflow --namespace {{.NAMESPACE}} --ignore-not-found
+      - helm uninstall seaweedfs --namespace {{.NAMESPACE}} --ignore-not-found
+      - kubectl delete namespace {{.NAMESPACE}} --ignore-not-found --wait
+
   status:
-    desc: Show the Helm release and all pods in the Airflow namespace
+    desc: Show the Helm releases and all pods in the Airflow namespace
     cmds:
       - helm list -n {{.NAMESPACE}}
       - kubectl get pods -n {{.NAMESPACE}}

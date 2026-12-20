@@ -1,0 +1,20 @@
+image:
+  repository: chrislusf/seaweedfs
+  # Pinned. Change only on purpose, see upgrade procedure.
+  tag: "4.58"
+  pullPolicy: IfNotPresent
+
+# Existing Secret with AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY
+credentialsSecret: seaweedfs-s3
+
+# Bucket that SeaweedFS creates at startup
+bucket: airflow-logs
+
+service:
+  port: 8333
+
+persistence:
+  storageClass: standard
+  size: 5Gi
+
+resources: {}

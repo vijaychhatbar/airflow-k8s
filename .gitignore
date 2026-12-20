@@ -8,3 +8,4 @@ kubeconfig*
 # leftovers
 __pycache__/
 *.pyc
+!.env.example
