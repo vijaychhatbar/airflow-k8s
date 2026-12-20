@@ -25,11 +25,13 @@ flowchart LR
     end
 
     sched -- "starts" --> task
+    task -- "reports status" --> api
     task -- "uploads log when done" --> s3
     api -- "reads finished logs" --> s3
     sched --> pg
     api --> pg
     dagp --> pg
+    trig --> pg
 ```
 
 ## Quick start
