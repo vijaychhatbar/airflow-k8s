@@ -20,3 +20,8 @@ secret:
   - envName: AIRFLOW_CONN_S3_LOGS
     secretName: airflow-s3-logs-conn
     secretKey: AIRFLOW_CONN_S3_LOGS
+
+# Static keys from our own Secret - created by scripts/create-secrets.sh
+fernetKeySecretName: airflow-keys
+apiSecretKeySecretName: airflow-keys
+jwtSecretName: airflow-keys

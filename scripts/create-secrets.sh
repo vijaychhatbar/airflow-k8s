@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates or updates the Kubernetes Secrets from .env. Safe to run multiple times.
+# Creates or updates the Kubernetes Secrets from .env. Safe to run again.
 set -euo pipefail
 
 NAMESPACE="${1:?usage: create-secrets.sh <namespace>}"
@@ -19,6 +19,9 @@ set +a
 
 : "${S3_ACCESS_KEY_ID:?missing in .env}"
 : "${S3_SECRET_ACCESS_KEY:?missing in .env}"
+: "${AIRFLOW_FERNET_KEY:?missing in .env}"
+: "${AIRFLOW_API_SECRET_KEY:?missing in .env}"
+: "${AIRFLOW_JWT_SECRET:?missing in .env}"
 
 # Create a Secret, or update it if it already exists
 apply_secret() {
@@ -36,3 +39,9 @@ CONN_JSON=$(printf '{"conn_type": "aws", "login": "%s", "password": "%s", "extra
 
 apply_secret airflow-s3-logs-conn -n "$NAMESPACE" \
   --from-literal=AIRFLOW_CONN_S3_LOGS="$CONN_JSON"
+
+# Static Airflow keys - key names are the ones the Airflow chart expects
+apply_secret airflow-keys -n "$NAMESPACE" \
+  --from-literal=fernet-key="$AIRFLOW_FERNET_KEY" \
+  --from-literal=api-secret-key="$AIRFLOW_API_SECRET_KEY" \
+  --from-literal=jwt-secret="$AIRFLOW_JWT_SECRET"
