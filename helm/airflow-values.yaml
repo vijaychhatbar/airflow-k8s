@@ -25,3 +25,15 @@ secret:
 fernetKeySecretName: airflow-keys
 apiSecretKeySecretName: airflow-keys
 jwtSecretName: airflow-keys
+
+# DAGs from the repo's dags/ folder via git-sync
+dags:
+  gitSync:
+    enabled: true
+    repo: https://github.com/vijaychhatbar/airflow-k8s.git
+    branch: main
+    ref: main
+    depth: 1
+    subPath: dags
+    period: 60s
+    recommendedProbeSetting: true
