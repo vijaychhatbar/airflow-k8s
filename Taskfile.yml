@@ -2,6 +2,8 @@ version: '3'
 
 vars:
   NAMESPACE: airflow
+  AIRFLOW_VERSION: 3.2.2
+  PYTHON_VERSION: "3.13"
   # Pinned Helm chart version. Change only on purpose, see upgrade procedure.
   AIRFLOW_CHART_VERSION: 1.22.0
 
@@ -66,3 +68,17 @@ tasks:
     cmds:
       - helm list -n {{.NAMESPACE}}
       - kubectl get pods -n {{.NAMESPACE}}
+
+  deps:constraints:
+    desc: Copy Airflow's tested versions into pyproject.toml, then re-lock
+    cmds:
+      - ./scripts/sync-constraints.sh {{.AIRFLOW_VERSION}} {{.PYTHON_VERSION}}
+      - uv lock
+
+  deps:check:
+    desc: Check that uv.lock would change nothing in the Airflow image
+    cmds:
+      - >-
+        uv export --frozen --no-dev --no-hashes --no-header --no-annotate
+        | docker run --rm -i apache/airflow:{{.AIRFLOW_VERSION}} bash -c
+        'cat > /tmp/req.txt && uv pip install --dry-run --python /home/airflow/.local/bin/python -r /tmp/req.txt'
