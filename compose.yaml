@@ -1,0 +1,20 @@
+# Local test and lint tools
+
+x-test-image: &test-image
+  build:
+    context: .
+    target: test
+  image: airflow-k8s-test
+  volumes:
+    - ./:/opt/project:ro
+  environment:
+    PYTHONDONTWRITEBYTECODE: "1"
+
+services:
+  test:
+    <<: *test-image
+    command: python -m pytest -v -p no:cacheprovider tests/
+
+  lint:
+    <<: *test-image
+    command: bash -c "ruff check --no-cache dags tests"
