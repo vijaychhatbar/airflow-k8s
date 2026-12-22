@@ -34,7 +34,7 @@ apply_secret seaweedfs-s3 -n "$NAMESPACE" \
   --from-literal=AWS_SECRET_ACCESS_KEY="$S3_SECRET_ACCESS_KEY"
 
 # Airflow connection "s3_logs" for remote logging
-CONN_JSON=$(printf '{"conn_type": "aws", "login": "%s", "password": "%s", "extra": {"endpoint_url": "http://seaweedfs:8333", "region_name": "us-east-1"}}' \
+CONN_JSON=$(printf '{"conn_type": "aws", "login": "%s", "password": "%s", "extra": {"endpoint_url": "http://seaweedfs.airflow:8333", "region_name": "us-east-1"}}' \
   "$S3_ACCESS_KEY_ID" "$S3_SECRET_ACCESS_KEY")
 
 apply_secret airflow-s3-logs-conn -n "$NAMESPACE" \

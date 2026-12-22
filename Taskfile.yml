@@ -52,6 +52,7 @@ tasks:
         --namespace {{.NAMESPACE}}
         -f helm/airflow-values.yaml
         --timeout 15m
+      - ./scripts/sync-task-config.sh {{.NAMESPACE}} {{.TASKS_NAMESPACE}}
 
   up:
     desc: Build everything, or bring it up to date
