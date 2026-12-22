@@ -36,4 +36,5 @@ dags:
     depth: 1
     subPath: dags
     period: 60s
+    maxFailures: 5
     recommendedProbeSetting: true
