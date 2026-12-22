@@ -2,7 +2,7 @@ version: '3'
 
 vars:
   NAMESPACE: airflow
-  AIRFLOW_VERSION: 3.2.2
+  TASKS_NAMESPACE: airflow-tasks
   # Pinned Helm chart version. Change only on purpose, see upgrade procedure.
   AIRFLOW_CHART_VERSION: 1.22.0
 
@@ -19,9 +19,10 @@ tasks:
       - ./scripts/init-env.sh
 
   namespace:
-    desc: Create the Airflow namespace if it does not exist
+    desc: Create both namespaces if they do not exist
     cmds:
       - kubectl create namespace {{.NAMESPACE}} --dry-run=client -o yaml | kubectl apply -f -
+      - kubectl create namespace {{.TASKS_NAMESPACE}} --dry-run=client -o yaml | kubectl apply -f -
 
   secrets:
     desc: Create or update the Kubernetes Secrets from .env
@@ -33,6 +34,12 @@ tasks:
     desc: Install or upgrade SeaweedFS
     cmds:
       - helm upgrade --install seaweedfs charts/seaweedfs --namespace {{.NAMESPACE}} --wait --timeout 5m
+
+  airflow-tasks:
+    desc: Install or upgrade the permissions for task pods
+    deps: [namespace]
+    cmds:
+      - helm upgrade --install airflow-tasks charts/airflow-tasks --namespace {{.TASKS_NAMESPACE}}
 
   airflow:
     desc: Install or upgrade Airflow with the pinned chart version
@@ -51,23 +58,26 @@ tasks:
     cmds:
       - task: secrets
       - task: seaweedfs
+      - task: airflow-tasks
       - task: airflow
       - task: status
 
   down:
-    desc: Delete Airflow, SeaweedFS and the namespace
-    prompt: This deletes the namespace '{{.NAMESPACE}}' and all data in it. Continue?
+    desc: Delete Airflow, SeaweedFS and both namespaces
+    prompt: This deletes the namespaces '{{.NAMESPACE}}' and '{{.TASKS_NAMESPACE}}' and all data in them. Continue?
     cmds:
       - helm uninstall airflow --namespace {{.NAMESPACE}} --ignore-not-found
+      - helm uninstall airflow-tasks --namespace {{.TASKS_NAMESPACE}} --ignore-not-found
       - helm uninstall seaweedfs --namespace {{.NAMESPACE}} --ignore-not-found
-      - kubectl delete namespace {{.NAMESPACE}} --ignore-not-found --wait
+      - kubectl delete namespace {{.TASKS_NAMESPACE}} {{.NAMESPACE}} --ignore-not-found --wait
 
   status:
-    desc: Show the Helm releases and all pods in the Airflow namespace
+    desc: Show the Helm releases and pods in both namespaces
     cmds:
       - helm list -n {{.NAMESPACE}}
+      - helm list -n {{.TASKS_NAMESPACE}}
       - kubectl get pods -n {{.NAMESPACE}}
-
+      - kubectl get pods -n {{.TASKS_NAMESPACE}}
 
   lint:
     desc: Lint DAGs and tests with ruff

@@ -1,0 +1,2 @@
+# Namespace where Airflow itself runs
+airflowNamespace: airflow
