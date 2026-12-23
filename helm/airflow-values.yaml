@@ -54,3 +54,23 @@ workers:
       limits:
         cpu: "1"
         memory: 1Gi
+# Sizes of Airflow's own pods, with generous limits
+scheduler:
+  resources:
+    requests: {cpu: 250m, memory: 768Mi}
+    limits: {cpu: "2", memory: 2Gi}
+
+apiServer:
+  resources:
+    requests: {cpu: 250m, memory: 768Mi}
+    limits: {cpu: "2", memory: 2Gi}
+
+dagProcessor:
+  resources:
+    requests: {cpu: 500m, memory: 768Mi}
+    limits: {cpu: "2", memory: 2Gi}
+
+triggerer:
+  resources:
+    requests: {cpu: 250m, memory: 768Mi}
+    limits: {cpu: "2", memory: 2Gi}
