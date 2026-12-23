@@ -43,3 +43,14 @@ dags:
     period: 60s
     maxFailures: 5
     recommendedProbeSetting: true
+
+# Default size of every task pod
+workers:
+  kubernetes:
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 1Gi
