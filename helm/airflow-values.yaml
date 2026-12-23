@@ -16,6 +16,7 @@ config:
     remote_log_conn_id: "s3_logs"
   kubernetes_executor:
     namespace: airflow-tasks
+    task_publish_max_retries: "-1"
   metrics:
     statsd_host: airflow-statsd.airflow
 
