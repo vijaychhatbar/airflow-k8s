@@ -9,6 +9,7 @@ x-test-image: &test-image
     - ./:/opt/project:ro
   environment:
     PYTHONDONTWRITEBYTECODE: "1"
+    PYTHONPATH: /opt/project/dags
 
 services:
   test:
