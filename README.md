@@ -6,7 +6,7 @@ KubernetesExecutor, S3 remote logging, git-sync and more, step by step.
 ## What it sets up
 
 - **Apache Airflow 3** with the **KubernetesExecutor**. Every task runs in its own pod
-- **DAGs from this repo** via git-sync. A push to `main` reaches Airflow within a minute
+- **DAGs from this repo** via git-sync. A push to `main` reaches Airflow within a few minutes
 - **Remote task logs** in an S3-compatible bucket (SeaweedFS in our case), so logs survive after task pods are deleted
 - **Secrets** created from a local, git-ignored `.env` file, never stored in git
 - **Static Airflow keys** (Fernet, API secret, JWT), so upgrades don't restart Airflow
@@ -22,11 +22,14 @@ flowchart LR
         dagp["DAG processor"]
         trig["Triggerer"]
         pg[("PostgreSQL<br/>metadata DB")]
-        task["Task pods<br/>(one per task)"]
         s3[("SeaweedFS<br/>S3 bucket: airflow-logs")]
+    end
+    subgraph tasks["namespace: airflow-tasks (quota)"]
+        task["Task pods<br/>(one per task)"]
     end
 
     git -- "git-sync" --> dagp
+    git -- "git-sync" --> trig
     git -- "git-sync" --> task
     sched -- "starts" --> task
     task -- "reports status" --> api
@@ -55,7 +58,7 @@ UI: `kubectl port-forward svc/airflow-api-server 8080:8080 -n airflow`, then htt
 
 - [x] Reproducible setup: Taskfile, own SeaweedFS chart, pinned versions, secrets from `.env`, static keys
 - [x] DAG deployment with git-sync, DAG tests and linting
-- [ ] Task pods in a separate namespace with resource limits and quotas
+- [x] Task pods in a separate namespace with resource limits and quotas
 - [ ] Postgres operator with backups and a restore drill
 - [ ] High availability, monitoring and alerting
 - [ ] Real login, HTTPS and network policies
