@@ -3,6 +3,8 @@ version: '3'
 vars:
   NAMESPACE: airflow
   TASKS_NAMESPACE: airflow-tasks
+  KIND_CLUSTER: lab
+  SALES_REPORT_VERSION: 0.1.0
   # Pinned Helm chart version. Change only on purpose, see upgrade procedure.
   AIRFLOW_CHART_VERSION: 1.22.0
 
@@ -59,6 +61,7 @@ tasks:
     cmds:
       - task: secrets
       - task: seaweedfs
+      - task: images
       - task: airflow-tasks
       - task: airflow
       - task: status
@@ -89,3 +92,9 @@ tasks:
     desc: Run the DAG tests inside the Airflow test image
     cmds:
       - docker compose run --rm --build test
+
+  images:
+    desc: Build our own images and load them into the kind cluster. Ideally in production you would use a Docker registry.
+    cmds:
+      - docker build -t sales-report:{{.SALES_REPORT_VERSION}} images/sales-report
+      - kind load docker-image sales-report:{{.SALES_REPORT_VERSION}} --name {{.KIND_CLUSTER}}
