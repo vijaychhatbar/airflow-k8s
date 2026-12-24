@@ -28,3 +28,6 @@ subjects:
   - kind: ServiceAccount
     name: airflow-scheduler
     namespace: {{ .Values.airflowNamespace }}
+  - kind: ServiceAccount
+    name: airflow-worker
+    namespace: {{ .Release.Namespace }}
