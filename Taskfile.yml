@@ -7,6 +7,7 @@ vars:
   SALES_REPORT_VERSION: 0.1.0
   # Pinned Helm chart version. Change only on purpose, see upgrade procedure.
   AIRFLOW_CHART_VERSION: 1.22.0
+  MONITORING_CHART_VERSION: 96.9.5
 
 tasks:
   default:
@@ -56,6 +57,17 @@ tasks:
         --timeout 15m
       - ./scripts/sync-task-config.sh {{.NAMESPACE}} {{.TASKS_NAMESPACE}}
 
+  monitoring:
+    desc: Install or update monitoring
+    cmds:
+      - >-
+        helm upgrade --install monitoring kube-prometheus-stack
+        --repo https://prometheus-community.github.io/helm-charts
+        --version {{.MONITORING_CHART_VERSION}}
+        --namespace monitoring --create-namespace
+        --values helm/monitoring-values.yaml
+        --wait --timeout 10m
+
   up:
     desc: Build everything, or bring it up to date
     cmds:
@@ -64,6 +76,7 @@ tasks:
       - task: images
       - task: airflow-tasks
       - task: airflow
+      - task: monitoring
       - task: status
 
   down:
