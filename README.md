@@ -11,7 +11,8 @@ KubernetesExecutor, S3 remote logging, git-sync and more, step by step.
 - **Secrets** created from a local, git-ignored `.env` file, never stored in git
 - **Static Airflow keys** (Fernet, API secret, JWT), so upgrades don't restart Airflow
 - **Tests and lint** run inside the same Airflow image the cluster uses
-- **One command** to build, update or remove everything (`task up` / `task down`)
+- **Alerts in Slack** when a pod keeps crashing or a component is down (Prometheus, Alertmanager)
+- **One command** to build or update everything (`task up`)
 
 ```mermaid
 flowchart LR
@@ -39,17 +40,24 @@ flowchart LR
     api --> pg
     dagp --> pg
     trig --> pg
+    subgraph mon["namespace: monitoring"]
+        prom["Prometheus"] --> am["Alertmanager"]
+    end
+    prom -- "watches" --> ns
+    prom -- "watches" --> tasks
+    am -- "alerts" --> slack["Slack"]
 ```
 
 ## Quick start
 
-Needs a Kubernetes cluster, `kubectl`, Helm, Docker, [Task](https://taskfile.dev) and `openssl`.
+Needs a Kubernetes cluster, `kubectl`, Helm, Docker, [Task](https://taskfile.dev), `openssl`
+and a Slack webhook, saved as `SLACK_WEBHOOK_URL` in `.env`.
 
 ```bash
 task up          # build or update everything
 task status      # check the pods
 task lint test   # check DAGs before pushing
-task down        # remove everything
+task down        # remove Airflow, monitoring stays
 ```
 
 UI: `kubectl port-forward svc/airflow-api-server 8080:8080 -n airflow`, then http://localhost:8080 (admin / admin).
@@ -60,7 +68,9 @@ UI: `kubectl port-forward svc/airflow-api-server 8080:8080 -n airflow`, then htt
 - [x] DAG deployment with git-sync, DAG tests and linting
 - [x] Task pods in a separate namespace with resource limits and quotas
 - [ ] Postgres operator with backups and a restore drill
-- [ ] High availability, monitoring and alerting
+- [x] Platform monitoring with alerts in Slack
+- [ ] Alerts for failed DAGs, Grafana dashboards
+- [ ] High availability
 - [ ] Real login, HTTPS and network policies
 - [ ] Upgrade procedure and drill
 - [ ] CI/CD with GitHub Actions, optionally GitOps
