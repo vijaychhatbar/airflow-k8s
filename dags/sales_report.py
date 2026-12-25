@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from airflow.providers.cncf.kubernetes.operators.pod import KubernetesPodOperator
 from airflow.sdk import dag
@@ -15,6 +15,8 @@ from kubernetes.client import models as k8s
 def sales_report():
     KubernetesPodOperator(
         task_id="create_report",
+        retries=3,
+        retry_delay=timedelta(minutes=2),
         name="sales-report-job",
         namespace="airflow-tasks",
         image="sales-report:0.1.0",
