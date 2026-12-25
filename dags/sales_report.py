@@ -24,7 +24,7 @@ def sales_report():
         in_cluster=True,
         container_resources=k8s.V1ResourceRequirements(
             requests={"cpu": "100m", "memory": "128Mi"},
-            limits={"cpu": "500m", "memory": "20Gi"},
+            limits={"cpu": "500m", "memory": "512Mi"},
         ),
     )
 
