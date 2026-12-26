@@ -11,7 +11,7 @@ KubernetesExecutor, S3 remote logging, git-sync and more, step by step.
 - **Secrets** created from a local, git-ignored `.env` file, never stored in git
 - **Static Airflow keys** (Fernet, API secret, JWT), so upgrades don't restart Airflow
 - **Tests and lint** run inside the same Airflow image the cluster uses
-- **Alerts in Slack** when a pod keeps crashing or a component is down (Prometheus, Alertmanager)
+- **Alerts in Slack** when a task fails (with a log link), a pod keeps crashing or a component is down (Prometheus, Alertmanager)
 - **One command** to build or update everything (`task up`)
 
 ```mermaid
@@ -69,7 +69,8 @@ UI: `kubectl port-forward svc/airflow-api-server 8080:8080 -n airflow`, then htt
 - [x] Task pods in a separate namespace with resource limits and quotas
 - [ ] Postgres operator with backups and a restore drill
 - [x] Platform monitoring with alerts in Slack
-- [ ] Alerts for failed DAGs, Grafana dashboards
+- [x] Slack message with a log link for every failed task
+- [ ] Grafana dashboards
 - [ ] High availability
 - [ ] Real login, HTTPS and network policies
 - [ ] Upgrade procedure and drill

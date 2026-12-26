@@ -11,7 +11,7 @@ def slack_on_failure(context):
     from airflow.providers.slack.hooks.slack_webhook import SlackWebhookHook
 
     ti = context["ti"]
-    error = html.escape(str(context.get("exception") or "No details")[:300], quote=False)
+    error = html.escape(str(context.get("exception") or "No details. Was the pod killed, e.g. out of memory?")[:300], quote=False)
     SlackWebhookHook(slack_webhook_conn_id="slack_alerts").send(
         text=f":red_circle: *{ti.dag_id}* failed, mate\n"
         f"Task: {ti.task_id}, attempt {ti.try_number}\n"
