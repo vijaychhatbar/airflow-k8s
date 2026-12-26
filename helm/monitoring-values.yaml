@@ -1,6 +1,15 @@
 fullnameOverride: monitoring
 
 prometheus:
+  additionalServiceMonitors:
+    airflow-statsd:
+      namespaceSelector:
+        matchNames: [airflow]
+      selector:
+        matchLabels:
+          component: statsd
+      endpoints:
+        - port: statsd-scrape
   prometheusSpec:
     retention: 15d
     retentionSize: 8GB
