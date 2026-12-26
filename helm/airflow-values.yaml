@@ -28,6 +28,9 @@ secret:
   - envName: AIRFLOW_CONN_S3_LOGS
     secretName: airflow-s3-logs-conn
     secretKey: AIRFLOW_CONN_S3_LOGS
+  - envName: AIRFLOW_CONN_SLACK_ALERTS
+    secretName: airflow-slack-conn
+    secretKey: AIRFLOW_CONN_SLACK_ALERTS
 
 # Static keys from our own Secret - created by scripts/create-secrets.sh
 fernetKeySecretName: airflow-keys

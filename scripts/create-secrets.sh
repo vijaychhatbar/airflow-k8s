@@ -45,3 +45,8 @@ apply_secret airflow-keys -n "$NAMESPACE" \
   --from-literal=fernet-key="$AIRFLOW_FERNET_KEY" \
   --from-literal=api-secret-key="$AIRFLOW_API_SECRET_KEY" \
   --from-literal=jwt-secret="$AIRFLOW_JWT_SECRET"
+
+# Airflow connection "slack_alerts" for messages about failed tasks
+: "${SLACK_WEBHOOK_URL:?missing in .env}"
+apply_secret airflow-slack-conn -n "$NAMESPACE" \
+  --from-literal=AIRFLOW_CONN_SLACK_ALERTS="{\"conn_type\": \"slackwebhook\", \"password\": \"$SLACK_WEBHOOK_URL\"}"
