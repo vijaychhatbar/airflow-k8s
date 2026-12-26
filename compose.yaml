@@ -18,4 +18,4 @@ services:
 
   lint:
     <<: *test-image
-    command: bash -c "ruff check --no-cache dags tests"
+    command: bash -c "ruff check --no-cache dags tests config"

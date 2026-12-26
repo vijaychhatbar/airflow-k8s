@@ -10,6 +10,8 @@ config:
     execution_api_server_url: "http://airflow-api-server.airflow:8080/execution/"
     parallelism: "8"
     max_active_tasks_per_dag: "4"
+  api:
+    base_url: "http://192.168.178.64:8080"
   logging:
     remote_logging: "True"
     remote_base_log_folder: "s3://airflow-logs/logs"
