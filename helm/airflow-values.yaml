@@ -6,7 +6,7 @@ executor: KubernetesExecutor
 
 config:
   core:
-    load_examples: "True"
+    load_examples: "False"
     execution_api_server_url: "http://airflow-api-server.airflow:8080/execution/"
     parallelism: "8"
     max_active_tasks_per_dag: "4"
@@ -24,7 +24,7 @@ config:
 
 env:
   - name: AIRFLOW__CORE__LOAD_EXAMPLES
-    value: "True"
+    value: "False"
 
 secret:
   - envName: AIRFLOW_CONN_S3_LOGS
