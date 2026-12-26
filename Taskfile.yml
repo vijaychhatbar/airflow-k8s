@@ -63,6 +63,11 @@ tasks:
     cmds:
       - ./scripts/create-monitoring-secrets.sh
       - >-
+        kubectl create configmap airflow-dashboard --namespace monitoring
+        --from-file=dashboards/airflow.json --dry-run=client -o yaml
+        | kubectl label --local -f - grafana_dashboard=1 -o yaml
+        | kubectl apply -f -
+      - >-
         helm upgrade --install monitoring kube-prometheus-stack
         --repo https://prometheus-community.github.io/helm-charts
         --version {{.MONITORING_CHART_VERSION}}

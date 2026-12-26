@@ -70,7 +70,8 @@ UI: `kubectl port-forward svc/airflow-api-server 8080:8080 -n airflow`, then htt
 - [ ] Postgres operator with backups and a restore drill
 - [x] Platform monitoring with alerts in Slack
 - [x] Slack message for every failed DAG run
-- [ ] Grafana dashboards
+- [x] Grafana dashboards, one for Airflow and many for Kubernetes
+- [ ] Central logs with Loki
 - [ ] High availability
 - [ ] Real login, HTTPS and network policies
 - [ ] Upgrade procedure and drill
