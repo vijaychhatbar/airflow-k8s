@@ -18,3 +18,16 @@ printf '%s' "$SLACK_URL" |
     --from-file=url=/dev/stdin \
     --dry-run=client -o yaml |
   kubectl apply -f -
+
+# Login for Grafana
+GRAFANA_PASSWORD=$(grep '^GRAFANA_ADMIN_PASSWORD=' .env | cut -d= -f2-) || {
+  echo "GRAFANA_ADMIN_PASSWORD is missing in .env. Run: task env:init" >&2
+  exit 1
+}
+
+kubectl create secret generic grafana-admin \
+  --namespace "$NAMESPACE" \
+  --from-literal=admin-user=admin \
+  --from-literal=admin-password="$GRAFANA_PASSWORD" \
+  --dry-run=client -o yaml |
+  kubectl apply -f -

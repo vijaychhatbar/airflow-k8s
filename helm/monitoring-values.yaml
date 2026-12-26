@@ -58,9 +58,17 @@ prometheus-node-exporter:
     requests: {cpu: 50m, memory: 64Mi}
     limits: {cpu: 500m, memory: 256Mi}
 
-# Added in a later step
 grafana:
-  enabled: false
+  admin:
+    existingSecret: grafana-admin
+  defaultDashboardsTimezone: browser
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 1Gi}
+  sidecar:
+    resources:
+      requests: {cpu: 50m, memory: 128Mi}
+      limits: {cpu: 500m, memory: 256Mi}
 
 # Not reachable in kind - would cause false alarms.
 kubeControllerManager:
