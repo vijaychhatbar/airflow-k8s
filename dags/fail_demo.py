@@ -19,5 +19,11 @@ def fail_demo():
 
     break_on_purpose()
 
+    @task(retries=0)
+    def use_too_much_memory():
+        print(len(b"x" * (3 * 1024**3)))
+
+    use_too_much_memory()
+
 
 fail_demo()
