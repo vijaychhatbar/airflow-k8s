@@ -31,3 +31,14 @@ kubectl create secret generic grafana-admin \
   --from-literal=admin-password="$GRAFANA_PASSWORD" \
   --dry-run=client -o yaml |
   kubectl apply -f -
+
+# Login for Loki, so it can store logs in SeaweedFS
+S3_KEY=$(grep '^S3_ACCESS_KEY_ID=' .env | cut -d= -f2-)
+S3_SECRET=$(grep '^S3_SECRET_ACCESS_KEY=' .env | cut -d= -f2-)
+
+kubectl create secret generic loki-s3 \
+  --namespace "$NAMESPACE" \
+  --from-literal=AWS_ACCESS_KEY_ID="$S3_KEY" \
+  --from-literal=AWS_SECRET_ACCESS_KEY="$S3_SECRET" \
+  --dry-run=client -o yaml |
+  kubectl apply -f -

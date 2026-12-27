@@ -8,6 +8,7 @@ vars:
   # Pinned Helm chart version. Change only on purpose, see upgrade procedure.
   AIRFLOW_CHART_VERSION: 1.22.0
   MONITORING_CHART_VERSION: 96.9.5
+  LOKI_CHART_VERSION: 22.8.0
 
 tasks:
   default:
@@ -73,6 +74,13 @@ tasks:
         --version {{.MONITORING_CHART_VERSION}}
         --namespace monitoring --create-namespace
         --values helm/monitoring-values.yaml
+        --wait --timeout 10m
+      - >-
+        helm upgrade --install loki loki
+        --repo https://grafana-community.github.io/helm-charts
+        --version {{.LOKI_CHART_VERSION}}
+        --namespace monitoring
+        --values helm/loki-values.yaml
         --wait --timeout 10m
 
   up:

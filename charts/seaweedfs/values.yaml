@@ -8,7 +8,7 @@ image:
 credentialsSecret: seaweedfs-s3
 
 # Bucket that SeaweedFS creates at startup
-bucket: airflow-logs
+bucket: airflow-logs,loki-logs
 
 service:
   port: 8333
