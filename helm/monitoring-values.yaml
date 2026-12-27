@@ -36,7 +36,7 @@ alertmanager:
         - receiver: "null"
           matchers: ['alertname =~ "Watchdog|InfoInhibitor"']
         - receiver: slack
-          matchers: ['namespace =~ "airflow|airflow-tasks|monitoring"']
+          matchers: ['namespace =~ "airflow|airflow-tasks|monitoring|traefik"']
     receivers:
       - name: "null"
       - name: slack

@@ -2,7 +2,7 @@
 discovery.kubernetes "pods" {
   role = "pod"
   namespaces {
-    names = ["airflow", "airflow-tasks", "monitoring"]
+    names = ["airflow", "airflow-tasks", "monitoring", "traefik"]
   }
 }
 

@@ -113,8 +113,8 @@ tasks:
       - task: images
       - task: airflow-tasks
       - task: airflow
-      - task: monitoring
       - task: ingress
+      - task: monitoring
       - task: status
 
   down:
