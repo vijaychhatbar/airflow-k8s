@@ -68,6 +68,10 @@ prometheus-node-exporter:
     limits: {cpu: 500m, memory: 256Mi}
 
 grafana:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hosts: [grafana.home.arpa]
   additionalDataSources:
     - name: Loki
       uid: loki

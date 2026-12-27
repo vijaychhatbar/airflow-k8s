@@ -60,7 +60,7 @@ task lint test   # check DAGs before pushing
 task down        # remove Airflow, monitoring stays
 ```
 
-UI: `kubectl port-forward svc/airflow-api-server 8080:8080 -n airflow`, then http://localhost:8080 (admin / admin).
+UI: http://airflow.home.arpa (admin / admin). The name must point to your server, for example through a local DNS server.
 
 ## Roadmap
 
@@ -73,6 +73,7 @@ UI: `kubectl port-forward svc/airflow-api-server 8080:8080 -n airflow`, then htt
 - [x] Grafana dashboards, one for Airflow and many for Kubernetes
 - [x] Central logs with Loki, including killed pods
 - [ ] High availability
+- [x] Own names in the home network with Traefik, no port-forward
 - [ ] Real login, HTTPS and network policies
 - [ ] Upgrade procedure and drill
 - [ ] CI/CD with GitHub Actions, optionally GitOps

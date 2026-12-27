@@ -1,0 +1,20 @@
+# Reached through fixed ports on the kind node
+service:
+  spec:
+    type: NodePort
+ports:
+  web:
+    nodePort: 30080
+  websecure:
+    nodePort: 30443
+
+providers:
+  kubernetesCRD:
+    enabled: false
+  kubernetesIngress:
+    publishedService:
+      enabled: false
+
+resources:
+  requests: {cpu: 50m, memory: 64Mi}
+  limits: {cpu: 500m, memory: 256Mi}

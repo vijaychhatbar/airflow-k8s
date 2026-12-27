@@ -11,7 +11,7 @@ config:
     parallelism: "8"
     max_active_tasks_per_dag: "4"
   api:
-    base_url: "http://192.168.178.64:8080"
+    base_url: "http://airflow.home.arpa"
   logging:
     remote_logging: "True"
     remote_base_log_folder: "s3://airflow-logs/logs"
@@ -94,3 +94,11 @@ statsd:
   resources:
     requests: {cpu: 50m, memory: 64Mi}
     limits: {cpu: 500m, memory: 256Mi}
+
+# Name of the Airflow UI in the home network
+ingress:
+  apiServer:
+    enabled: true
+    ingressClassName: traefik
+    hosts:
+      - name: airflow.home.arpa

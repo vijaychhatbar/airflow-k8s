@@ -10,6 +10,7 @@ vars:
   MONITORING_CHART_VERSION: 96.9.5
   LOKI_CHART_VERSION: 22.8.0
   ALLOY_CHART_VERSION: 1.17.0
+  TRAEFIK_CHART_VERSION: 43.4.0
 
 tasks:
   default:
@@ -92,6 +93,18 @@ tasks:
         --set-file alloy.configMap.content=helm/alloy-config.alloy
         --wait --timeout 10m
 
+  ingress:
+    desc: Install or update the ingress (Traefik)
+    cmds:
+      - >-
+        helm upgrade --install traefik traefik
+        --repo https://traefik.github.io/charts
+        --version {{.TRAEFIK_CHART_VERSION}}
+        --namespace traefik --create-namespace
+        --values helm/traefik-values.yaml
+        --skip-crds --wait --timeout 5m
+      - docker compose -f ingress/compose.yaml up -d
+
   up:
     desc: Build everything, or bring it up to date
     cmds:
@@ -101,6 +114,7 @@ tasks:
       - task: airflow-tasks
       - task: airflow
       - task: monitoring
+      - task: ingress
       - task: status
 
   down:
