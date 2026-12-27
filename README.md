@@ -71,7 +71,7 @@ UI: `kubectl port-forward svc/airflow-api-server 8080:8080 -n airflow`, then htt
 - [x] Platform monitoring with alerts in Slack
 - [x] Slack message for every failed DAG run
 - [x] Grafana dashboards, one for Airflow and many for Kubernetes
-- [ ] Central logs with Loki
+- [x] Central logs with Loki, including killed pods
 - [ ] High availability
 - [ ] Real login, HTTPS and network policies
 - [ ] Upgrade procedure and drill

@@ -1,0 +1,18 @@
+# The rules are in helm/alloy-config.alloy
+alloy:
+  mounts:
+    varlog: true
+  enableReporting: false
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+
+# May only look up pods, and only in our namespaces
+rbac:
+  rules:
+    - apiGroups: [""]
+      resources: [pods]
+      verbs: [get, list, watch]
+  namespaces: [airflow, airflow-tasks, monitoring]
+crds:
+  create: false

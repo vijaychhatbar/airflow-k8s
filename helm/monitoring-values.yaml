@@ -68,6 +68,12 @@ prometheus-node-exporter:
     limits: {cpu: 500m, memory: 256Mi}
 
 grafana:
+  additionalDataSources:
+    - name: Loki
+      uid: loki
+      type: loki
+      access: proxy
+      url: http://loki.monitoring:3100
   admin:
     existingSecret: grafana-admin
   defaultDashboardsTimezone: browser

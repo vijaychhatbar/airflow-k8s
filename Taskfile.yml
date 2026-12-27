@@ -9,6 +9,7 @@ vars:
   AIRFLOW_CHART_VERSION: 1.22.0
   MONITORING_CHART_VERSION: 96.9.5
   LOKI_CHART_VERSION: 22.8.0
+  ALLOY_CHART_VERSION: 1.17.0
 
 tasks:
   default:
@@ -81,6 +82,14 @@ tasks:
         --version {{.LOKI_CHART_VERSION}}
         --namespace monitoring
         --values helm/loki-values.yaml
+        --wait --timeout 10m
+      - >-
+        helm upgrade --install alloy alloy
+        --repo https://grafana.github.io/helm-charts
+        --version {{.ALLOY_CHART_VERSION}}
+        --namespace monitoring
+        --values helm/alloy-values.yaml
+        --set-file alloy.configMap.content=helm/alloy-config.alloy
         --wait --timeout 10m
 
   up:
