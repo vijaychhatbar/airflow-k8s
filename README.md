@@ -60,7 +60,7 @@ task lint test   # check DAGs before pushing
 task down        # remove Airflow, monitoring stays
 ```
 
-UI: http://airflow.home.arpa (admin / admin). The name must point to your server, for example through a local DNS server.
+UI: http://airflow.home.arpa (user `admin`, password: `AIRFLOW_ADMIN_PASSWORD` in `.env`). The name must point to your server, for example through a local DNS server.
 
 ## Roadmap
 
@@ -74,6 +74,8 @@ UI: http://airflow.home.arpa (admin / admin). The name must point to your server
 - [x] Central logs with Loki, including killed pods
 - [ ] High availability
 - [x] Own names in the home network with Traefik, no port-forward
-- [ ] Real login, HTTPS and network policies
+- [x] Strong admin password from `.env`
+- [ ] HTTPS and network policies
 - [ ] Upgrade procedure and drill
 - [ ] CI/CD with GitHub Actions, optionally GitOps
+- [ ] Optional: single sign-on (SSO)

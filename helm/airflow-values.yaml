@@ -102,3 +102,19 @@ ingress:
     ingressClassName: traefik
     hosts:
       - name: airflow.home.arpa
+
+# The user "admin". Every "task airflow" sets the password from the Secret again
+createUserJob:
+  env:
+    - name: ADMIN_EMAIL
+      valueFrom:
+        secretKeyRef: {name: airflow-admin, key: email}
+    - name: ADMIN_PASSWORD
+      valueFrom:
+        secretKeyRef: {name: airflow-admin, key: password}
+  args:
+    - bash
+    - "-c"
+    - |-
+      airflow users create -r Admin -u admin -e "$ADMIN_EMAIL" -f admin -l user -p "$ADMIN_PASSWORD" &&
+      airflow users reset-password -u admin -p "$ADMIN_PASSWORD"

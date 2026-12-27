@@ -50,3 +50,8 @@ apply_secret airflow-keys -n "$NAMESPACE" \
 : "${SLACK_WEBHOOK_URL:?missing in .env}"
 apply_secret airflow-slack-conn -n "$NAMESPACE" \
   --from-literal=AIRFLOW_CONN_SLACK_ALERTS="{\"conn_type\": \"slackwebhook\", \"password\": \"$SLACK_WEBHOOK_URL\"}"
+# Password of the Airflow user "admin"
+: "${AIRFLOW_ADMIN_PASSWORD:?missing in .env}"
+apply_secret airflow-admin -n "$NAMESPACE" \
+  --from-literal=password="$AIRFLOW_ADMIN_PASSWORD" \
+  --from-literal=email="${AIRFLOW_ADMIN_EMAIL:?missing in .env}"
