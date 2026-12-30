@@ -11,7 +11,7 @@ config:
     parallelism: "8"
     max_active_tasks_per_dag: "4"
   api:
-    base_url: "http://airflow.home.arpa"
+    base_url: "https://airflow.home.chhatbar.net"
   logging:
     remote_logging: "True"
     remote_base_log_folder: "s3://airflow-logs/logs"
@@ -69,6 +69,10 @@ scheduler:
     limits: {cpu: "2", memory: 2Gi}
 
 apiServer:
+  # Traefik ends HTTPS and tells Airflow about it in extra headers. Trust them
+  args: ["bash", "-c", "exec airflow api-server --proxy-headers"]
+  env:
+    - {name: FORWARDED_ALLOW_IPS, value: "*"}
   resources:
     requests: {cpu: 250m, memory: 768Mi}
     limits: {cpu: "2", memory: 2Gi}
@@ -101,7 +105,8 @@ ingress:
     enabled: true
     ingressClassName: traefik
     hosts:
-      - name: airflow.home.arpa
+      - name: airflow.home.chhatbar.net
+        tls: {enabled: true, secretName: home-tls}
 
 # The user "admin". Every "task airflow" sets the password from the Secret again
 createUserJob:

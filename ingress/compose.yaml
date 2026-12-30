@@ -1,4 +1,4 @@
-# Opens port 80 on the server and passes everything on to Traefik in kind.
+# Opens ports 80 and 443 on the server and passes everything on to Traefik in kind.
 # In a cloud cluster - a load balancer does this job.
 name: ingress
 
@@ -7,6 +7,14 @@ services:
     image: alpine/socat:1.8.0.3
     command: ["TCP4-LISTEN:80,fork,reuseaddr", "TCP4:lab-control-plane:30080"]
     ports: ["0.0.0.0:80:80"]
+    networks: [kind]
+    restart: always
+    mem_limit: 64m
+
+  https:
+    image: alpine/socat:1.8.0.3
+    command: ["TCP4-LISTEN:443,fork,reuseaddr", "TCP4:lab-control-plane:30443"]
+    ports: ["0.0.0.0:443:443"]
     networks: [kind]
     restart: always
     mem_limit: 64m
