@@ -11,6 +11,7 @@ vars:
   LOKI_CHART_VERSION: 22.8.0
   ALLOY_CHART_VERSION: 1.17.0
   TRAEFIK_CHART_VERSION: 43.4.0
+  CERT_MANAGER_CHART_VERSION: v1.22.0
 
 tasks:
   default:
@@ -113,6 +114,7 @@ tasks:
       - task: images
       - task: airflow-tasks
       - task: airflow
+      - task: cert-manager
       - task: ingress
       - task: monitoring
       - task: status
@@ -149,3 +151,13 @@ tasks:
     cmds:
       - docker build -t sales-report:{{.SALES_REPORT_VERSION}} images/sales-report
       - kind load docker-image sales-report:{{.SALES_REPORT_VERSION}} --name {{.KIND_CLUSTER}}
+
+  cert-manager:
+    desc: Install or update cert-manager
+    cmds:
+      - >-
+        helm upgrade --install cert-manager oci://quay.io/jetstack/charts/cert-manager
+        --version {{.CERT_MANAGER_CHART_VERSION}}
+        --namespace cert-manager --create-namespace
+        --values helm/cert-manager-values.yaml
+        --wait --timeout 5m
