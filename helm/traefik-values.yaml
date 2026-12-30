@@ -5,6 +5,10 @@ service:
 ports:
   web:
     nodePort: 30080
+    # Send http:// visitors to https://
+    http:
+      redirections:
+        entryPoint: {to: websecure, scheme: https, permanent: false}
   websecure:
     nodePort: 30443
 

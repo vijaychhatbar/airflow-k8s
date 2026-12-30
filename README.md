@@ -50,8 +50,9 @@ flowchart LR
 
 ## Quick start
 
-Needs a Kubernetes cluster, `kubectl`, Helm, Docker, [Task](https://taskfile.dev), `openssl`
-and a Slack webhook, saved as `SLACK_WEBHOOK_URL` in `.env`.
+Needs a Kubernetes cluster, `kubectl`, Helm, Docker, [Task](https://taskfile.dev), `openssl`,
+a Slack webhook and a domain at Cloudflare. Save `SLACK_WEBHOOK_URL` and `CLOUDFLARE_API_TOKEN` in `.env`,
+and replace `home.chhatbar.net` in `helm/`, `config/` and `certificates/` with your own domain.
 
 ```bash
 task up          # build or update everything
@@ -60,7 +61,7 @@ task lint test   # check DAGs before pushing
 task down        # remove Airflow, monitoring stays
 ```
 
-UI: http://airflow.home.arpa (user `admin`, password: `AIRFLOW_ADMIN_PASSWORD` in `.env`). The name must point to your server, for example through a local DNS server.
+UI: https://airflow.home.chhatbar.net (user `admin`, password: `AIRFLOW_ADMIN_PASSWORD` in `.env`). The name must point to your server, for example through a local DNS server.
 
 ## Roadmap
 
@@ -75,7 +76,8 @@ UI: http://airflow.home.arpa (user `admin`, password: `AIRFLOW_ADMIN_PASSWORD` i
 - [ ] High availability
 - [x] Own names in the home network with Traefik, no port-forward
 - [x] Strong admin password from `.env`
-- [ ] HTTPS and network policies
+- [x] HTTPS with certificates from Let's Encrypt, renewed by cert-manager
+- [ ] Network policies
 - [ ] Upgrade procedure and drill
 - [ ] CI/CD with GitHub Actions, optionally GitOps
 - [ ] Optional: single sign-on (SSO)
