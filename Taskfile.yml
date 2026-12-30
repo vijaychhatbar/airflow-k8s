@@ -114,9 +114,9 @@ tasks:
       - task: images
       - task: airflow-tasks
       - task: airflow
-      - task: cert-manager
       - task: ingress
       - task: monitoring
+      - task: cert-manager
       - task: status
 
   down:
@@ -161,3 +161,5 @@ tasks:
         --namespace cert-manager --create-namespace
         --values helm/cert-manager-values.yaml
         --wait --timeout 5m
+      - ./scripts/create-cert-manager-secret.sh
+      - kubectl apply -f certificates/

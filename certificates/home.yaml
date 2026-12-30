@@ -1,0 +1,27 @@
+# All names that end in home.chhatbar.net.
+# An ingress only finds certificates in its own namespace.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: home
+  namespace: airflow
+spec:
+  secretName: home-tls
+  dnsNames:
+    - "*.home.chhatbar.net"
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: home
+  namespace: monitoring
+spec:
+  secretName: home-tls
+  dnsNames:
+    - "*.home.chhatbar.net"
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
