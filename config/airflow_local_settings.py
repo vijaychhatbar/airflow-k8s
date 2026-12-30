@@ -7,7 +7,7 @@ import json
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
-GRAFANA_URL = "http://grafana.home.arpa"
+GRAFANA_URL = "https://grafana.home.chhatbar.net"
 
 
 def loki_url(dag_id, task_id, dag_run):

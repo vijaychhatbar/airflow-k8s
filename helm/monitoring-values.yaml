@@ -71,7 +71,14 @@ grafana:
   ingress:
     enabled: true
     ingressClassName: traefik
-    hosts: [grafana.home.arpa]
+    hosts: [grafana.home.chhatbar.net]
+    tls:
+      - {secretName: home-tls, hosts: [grafana.home.chhatbar.net]}
+  grafana.ini:
+    server:
+      root_url: https://grafana.home.chhatbar.net
+    security:
+      cookie_secure: true
   additionalDataSources:
     - name: Loki
       uid: loki
