@@ -13,6 +13,6 @@ rbac:
     - apiGroups: [""]
       resources: [pods]
       verbs: [get, list, watch]
-  namespaces: [airflow, airflow-tasks, monitoring, traefik]
+  namespaces: [airflow, airflow-tasks, cert-manager, monitoring, traefik]
 crds:
   create: false
