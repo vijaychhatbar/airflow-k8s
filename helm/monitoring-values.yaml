@@ -10,6 +10,15 @@ prometheus:
           component: statsd
       endpoints:
         - port: statsd-scrape
+    cert-manager:
+      namespaceSelector:
+        matchNames: [cert-manager]
+      selector:
+        matchLabels:
+          app.kubernetes.io/name: cert-manager
+          app.kubernetes.io/component: controller
+      endpoints:
+        - port: http-metrics
   prometheusSpec:
     retention: 15d
     retentionSize: 8GB
@@ -105,3 +114,18 @@ kubeEtcd:
   enabled: false
 kubeProxy:
   enabled: false
+
+# Our own alerts
+additionalPrometheusRulesMap:
+  certificates:
+    groups:
+      - name: certificates
+        rules:
+          # cert-manager renews about 30 days before the end. Below 21 days - something is wrong
+          - alert: CertificateExpiresSoon
+            expr: certmanager_certificate_expiration_timestamp_seconds - time() < 21 * 24 * 3600
+            for: 1h
+            labels:
+              severity: warning
+            annotations:
+              description: 'Certificate {{ $labels.name }} in namespace {{ $labels.exported_namespace }} expires in less than 21 days. The renewal is broken bro.'
