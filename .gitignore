@@ -10,3 +10,9 @@ __pycache__/
 *.pyc
 !.env.example
 .venv/
+
+# Terraform: the state can contain secrets. The lock file is committed on purpose
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
