@@ -5,6 +5,7 @@ vars:
   TASKS_NAMESPACE: airflow-tasks
   KIND_CLUSTER: lab
   SALES_REPORT_VERSION: 0.1.0
+  DB_BACKUP_VERSION: 0.1.0
   # Pinned Helm chart version. Change only on purpose, see upgrade procedure.
   AIRFLOW_CHART_VERSION: 1.22.0
   MONITORING_CHART_VERSION: 96.9.5
@@ -152,6 +153,8 @@ tasks:
     cmds:
       - docker build -t sales-report:{{.SALES_REPORT_VERSION}} images/sales-report
       - kind load docker-image sales-report:{{.SALES_REPORT_VERSION}} --name {{.KIND_CLUSTER}}
+      - docker build -t db-backup:{{.DB_BACKUP_VERSION}} images/db-backup
+      - kind load docker-image db-backup:{{.DB_BACKUP_VERSION}} --name {{.KIND_CLUSTER}}
 
   cert-manager:
     desc: Install or update cert-manager
