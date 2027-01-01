@@ -116,6 +116,7 @@ tasks:
       - task: images
       - task: airflow-tasks
       - task: airflow
+      - task: db-backup
       - task: ingress
       - task: monitoring
       - task: cert-manager
@@ -167,3 +168,20 @@ tasks:
         --wait --timeout 5m
       - ./scripts/create-cert-manager-secret.sh
       - kubectl apply -f certificates/
+
+  db-backup:
+    desc: Install or update the nightly backup of the database
+    cmds:
+      - helm upgrade --install db-backup charts/db-backup --namespace {{.NAMESPACE}} --set imageTag={{.DB_BACKUP_VERSION}}
+
+  backup:
+    desc: Make a backup right now
+    cmds:
+      - |
+        JOB=db-backup-manual-$(date +%s)
+        kubectl create job "$JOB" --from=cronjob/db-backup -n {{.NAMESPACE}}
+        if ! kubectl wait --for=condition=complete "job/$JOB" -n {{.NAMESPACE}} --timeout=3m; then
+          kubectl logs "job/$JOB" -n {{.NAMESPACE}}
+          exit 1
+        fi
+        kubectl logs "job/$JOB" -n {{.NAMESPACE}}

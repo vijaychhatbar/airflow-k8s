@@ -1,0 +1,5 @@
+apiVersion: v2
+name: db-backup
+description: Copies Airflow's database to Cloudflare R2 every night, encrypted
+type: application
+version: 0.1.0

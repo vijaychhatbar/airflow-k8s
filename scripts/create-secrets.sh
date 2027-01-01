@@ -55,3 +55,11 @@ apply_secret airflow-slack-conn -n "$NAMESPACE" \
 apply_secret airflow-admin -n "$NAMESPACE" \
   --from-literal=password="$AIRFLOW_ADMIN_PASSWORD" \
   --from-literal=email="${AIRFLOW_ADMIN_EMAIL:?missing in .env}"
+
+# Nightly backup: storage at Cloudflare and the key that encrypts.
+# The names are the ones rclone and our script expect
+apply_secret db-backup -n "$NAMESPACE" \
+  --from-literal=RCLONE_CONFIG_R2_ENDPOINT="https://${CLOUDFLARE_ACCOUNT_ID:?missing in .env}.eu.r2.cloudflarestorage.com" \
+  --from-literal=RCLONE_CONFIG_R2_ACCESS_KEY_ID="${R2_ACCESS_KEY_ID:?missing in .env}" \
+  --from-literal=RCLONE_CONFIG_R2_SECRET_ACCESS_KEY="${R2_SECRET_ACCESS_KEY:?missing in .env}" \
+  --from-literal=BACKUP_PUBLIC_KEY="${BACKUP_PUBLIC_KEY:?missing in .env}"

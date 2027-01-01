@@ -1,0 +1,5 @@
+# Every night at 03:17, Hamburg time
+schedule: "17 3 * * *"
+timeZone: Europe/Berlin
+
+bucket: airflow-backups

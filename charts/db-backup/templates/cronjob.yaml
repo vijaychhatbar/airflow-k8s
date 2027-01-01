@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  schedule: {{ .Values.schedule | quote }}
+  timeZone: {{ .Values.timeZone }}
+  concurrencyPolicy: Forbid
+  # Server was off at that time? Catch up if it is back within 6 hours
+  startingDeadlineSeconds: 21600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 900
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+          containers:
+            - name: backup
+              image: db-backup:{{ .Values.imageTag }}
+              imagePullPolicy: IfNotPresent
+              env:
+                - {name: PGHOST, value: airflow-postgresql}
+                - {name: PGUSER, value: postgres}
+                - {name: PGDATABASE, value: postgres}
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef: {name: airflow-postgresql, key: postgres-password}
+                - name: BUCKET
+                  value: {{ .Values.bucket }}
+                - {name: HOME, value: /tmp}
+              # Storage and encryption key, created by: task secrets
+              envFrom:
+                - secretRef: {name: db-backup}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              resources:
+                requests: {cpu: 50m, memory: 64Mi}
+                limits: {cpu: 500m, memory: 256Mi}
+              volumeMounts:
+                - {name: tmp, mountPath: /tmp}
+          volumes:
+            - name: tmp
+              emptyDir: {sizeLimit: 1Gi}
