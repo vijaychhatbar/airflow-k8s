@@ -20,7 +20,7 @@ print(json.dumps({
 }
 
 copy configmap airflow-config
-copy secret airflow-metadata
+copy secret airflow-db-connection
 copy secret airflow-s3-logs-conn
 copy secret airflow-keys jwt-secret
 copy secret airflow-slack-conn

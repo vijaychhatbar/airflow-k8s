@@ -123,3 +123,7 @@ createUserJob:
     - |-
       airflow users create -r Admin -u admin -e "$ADMIN_EMAIL" -f admin -l user -p "$ADMIN_PASSWORD" &&
       airflow users reset-password -u admin -p "$ADMIN_PASSWORD"
+
+# The login for our database, created by: task database
+data:
+  metadataSecretName: airflow-db-connection
