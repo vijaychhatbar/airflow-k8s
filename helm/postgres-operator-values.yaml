@@ -1,0 +1,4 @@
+# The operator that creates, watches and backs up our PostgreSQL
+resources:
+  requests: {cpu: 50m, memory: 100Mi}
+  limits: {cpu: 500m, memory: 256Mi}

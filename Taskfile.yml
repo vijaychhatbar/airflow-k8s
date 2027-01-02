@@ -13,6 +13,7 @@ vars:
   ALLOY_CHART_VERSION: 1.17.0
   TRAEFIK_CHART_VERSION: 43.4.0
   CERT_MANAGER_CHART_VERSION: v1.22.0
+  POSTGRES_OPERATOR_CHART_VERSION: 0.30.0
 
 tasks:
   default:
@@ -113,6 +114,8 @@ tasks:
     cmds:
       - task: secrets
       - task: seaweedfs
+      - task: postgres-operator
+      - task: postgres-operator
       - task: images
       - task: airflow-tasks
       - task: airflow
@@ -190,3 +193,13 @@ tasks:
     desc: Restore the newest backup into a practice database and compare
     cmds:
       - ./scripts/restore-test.sh
+
+  postgres-operator:
+    desc: Install or update CloudNativePG. Operator for PostgreSQL
+    cmds:
+      - >-
+        helm upgrade --install cnpg cloudnative-pg --repo https://cloudnative-pg.github.io/charts
+        --version {{.POSTGRES_OPERATOR_CHART_VERSION}}
+        --namespace cnpg-system --create-namespace
+        --values helm/postgres-operator-values.yaml
+        --wait --timeout 5m
