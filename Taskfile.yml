@@ -115,7 +115,7 @@ tasks:
       - task: secrets
       - task: seaweedfs
       - task: postgres-operator
-      - task: postgres-operator
+      - task: database
       - task: images
       - task: airflow-tasks
       - task: airflow
@@ -203,3 +203,9 @@ tasks:
         --namespace cnpg-system --create-namespace
         --values helm/postgres-operator-values.yaml
         --wait --timeout 5m
+
+  database:
+    desc: Create or update Airflow's database
+    cmds:
+      - kubectl apply -f database/
+      - kubectl wait --for=condition=Ready cluster.postgresql.cnpg.io/airflow-db -n {{.NAMESPACE}} --timeout=5m

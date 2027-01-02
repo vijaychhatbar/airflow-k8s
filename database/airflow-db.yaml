@@ -1,0 +1,19 @@
+# Airflow's database. CloudNativePG creates it and takes care of it
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: airflow-db
+  namespace: airflow
+spec:
+  instances: 1
+  # Airflow 3.2.2 is tested up to PostgreSQL 18
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-202612280809-standard-trixie
+  bootstrap:
+    initdb:
+      database: airflow
+      owner: airflow
+  storage:
+    size: 5Gi
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 512Mi}
