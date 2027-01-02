@@ -5,7 +5,7 @@ vars:
   TASKS_NAMESPACE: airflow-tasks
   KIND_CLUSTER: lab
   SALES_REPORT_VERSION: 0.1.0
-  DB_BACKUP_VERSION: 0.1.0
+  DB_BACKUP_VERSION: 0.2.0
   # Pinned Helm chart version. Change only on purpose, see upgrade procedure.
   AIRFLOW_CHART_VERSION: 1.22.0
   MONITORING_CHART_VERSION: 96.9.5

@@ -9,6 +9,7 @@ source .env
 set +a
 
 TEST_DB=restore_test
+DB_POD=$(kubectl get pod -n airflow -l cnpg.io/cluster=airflow-db,cnpg.io/instanceRole=primary -o name)
 IMAGE=$(kubectl get cronjob db-backup -n airflow -o jsonpath='{.spec.jobTemplate.spec.template.spec.containers[0].image}')
 export RCLONE_CONFIG_R2_ENDPOINT="https://$CLOUDFLARE_ACCOUNT_ID.eu.r2.cloudflarestorage.com"
 export RCLONE_CONFIG_R2_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID
@@ -23,8 +24,7 @@ tools() {
 
 # Runs a command in the pod of the database
 db() {
-  kubectl exec -i -n airflow airflow-postgresql-0 -- \
-    bash -c 'export PGUSER=postgres PGPASSWORD="${POSTGRES_PASSWORD:-postgres}"; '"$1"
+  kubectl exec -i -n airflow "$DB_POD" -c postgres -- bash -c "$1"
 }
 
 count() {
@@ -51,4 +51,4 @@ tools "echo \"\$BACKUP_PRIVATE_KEY\" > /tmp/key; rclone cat r2:airflow-backups/$
 echo "--- In backup"
 count "$TEST_DB"
 echo "--- In real database"
-count postgres
+count airflow

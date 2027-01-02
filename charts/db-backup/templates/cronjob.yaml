@@ -26,12 +26,12 @@ spec:
               image: db-backup:{{ .Values.imageTag }}
               imagePullPolicy: IfNotPresent
               env:
-                - {name: PGHOST, value: airflow-postgresql}
-                - {name: PGUSER, value: postgres}
-                - {name: PGDATABASE, value: postgres}
+                - {name: PGHOST, value: airflow-db-rw}
+                - {name: PGUSER, value: airflow}
+                - {name: PGDATABASE, value: airflow}
                 - name: PGPASSWORD
                   valueFrom:
-                    secretKeyRef: {name: airflow-postgresql, key: postgres-password}
+                    secretKeyRef: {name: airflow-db-app, key: password}
                 - name: BUCKET
                   value: {{ .Values.bucket }}
                 - {name: HOME, value: /tmp}
