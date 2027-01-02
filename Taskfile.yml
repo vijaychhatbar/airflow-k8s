@@ -185,3 +185,8 @@ tasks:
           exit 1
         fi
         kubectl logs "job/$JOB" -n {{.NAMESPACE}}
+
+  backup:test:
+    desc: Restore the newest backup into a practice database and compare
+    cmds:
+      - ./scripts/restore-test.sh
