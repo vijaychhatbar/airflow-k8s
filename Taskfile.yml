@@ -209,3 +209,4 @@ tasks:
     cmds:
       - kubectl apply -f database/
       - kubectl wait --for=condition=Ready cluster.postgresql.cnpg.io/airflow-db -n {{.NAMESPACE}} --timeout=5m
+      - ./scripts/create-db-connection.sh {{.NAMESPACE}}
